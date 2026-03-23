@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sds.users.mapper.UsersMapper">
+
+    <resultMap type="Users" id="UsersResult">
+        <result property="id"    column="id"    />
+        <result property="openId"    column="openId"    />
+        <result property="nickName"    column="nickName"    />
+        <result property="avatarUrl"    column="avatarUrl"    />
+        <result property="city"    column="city"    />
+        <result property="country"    column="country"    />
+        <result property="province"    column="province"    />
+        <result property="gender"    column="gender"    />
+        <result property="createdTime"    column="createdTime"    />
+        <result property="updatedTime"    column="updatedTime"    />
+    </resultMap>
+
+    <sql id="selectUsersVo">
+        select id, openId, nickName, avatarUrl, city, country, province, gender, createdTime, updatedTime from users
+    </sql>
+
+    <select id="selectUsersList" parameterType="Users" resultMap="UsersResult">
+        <include refid="selectUsersVo"/>
+        <where>
+            <if test="openId != null  and openId != ''"> and openId = #{openId}</if>
+            <if test="nickName != null  and nickName != ''"> and nickName like concat('%', #{nickName}, '%')</if>
+            <if test="city != null  and city != ''"> and city = #{city}</if>
+            <if test="country != null  and country != ''"> and country = #{country}</if>
+            <if test="province != null  and province != ''"> and province = #{province}</if>
+            <if test="gender != null "> and gender = #{gender}</if>
+            <if test="createdTime != null "> and createdTime = #{createdTime}</if>
+        </where>
+    </select>
+
+    <select id="selectUsersById" parameterType="String" resultMap="UsersResult">
+        <include refid="selectUsersVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectUsersByopenId" resultType="java.lang.Integer" parameterType="java.lang.String">
+        select count(1) from users where openId = #{openId}
+    </select>
+
+    <insert id="insertUsers" parameterType="Users">
+        insert into users
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="openId != null and openId != ''">openId,</if>
+            <if test="nickName != null">nickName,</if>
+            <if test="avatarUrl != null">avatarUrl,</if>
+            <if test="city != null">city,</if>
+            <if test="country != null">country,</if>
+            <if test="province != null">province,</if>
+            <if test="gender != null">gender,</if>
+            <if test="createdTime != null">createdTime,</if>
+            <if test="updatedTime != null">updatedTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="openId != null and openId != ''">#{openId},</if>
+            <if test="nickName != null">#{nickName},</if>
+            <if test="avatarUrl != null">#{avatarUrl},</if>
+            <if test="city != null">#{city},</if>
+            <if test="country != null">#{country},</if>
+            <if test="province != null">#{province},</if>
+            <if test="gender != null">#{gender},</if>
+            <if test="createdTime != null">#{createdTime},</if>
+            <if test="updatedTime != null">#{updatedTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUsers" parameterType="Users">
+        update users
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="openId != null and openId != ''">openId = #{openId},</if>
+            <if test="nickName != null">nickName = #{nickName},</if>
+            <if test="avatarUrl != null">avatarUrl = #{avatarUrl},</if>
+            <if test="city != null">city = #{city},</if>
+            <if test="country != null">country = #{country},</if>
+            <if test="province != null">province = #{province},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="createdTime != null">createdTime = #{createdTime},</if>
+            <if test="updatedTime != null">updatedTime = #{updatedTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteUsersById" parameterType="String">
+        delete from users where id = #{id}
+    </delete>
+
+    <delete id="deleteUsersByIds" parameterType="String">
+        delete from users where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
