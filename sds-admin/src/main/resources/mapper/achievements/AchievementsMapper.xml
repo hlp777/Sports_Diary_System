@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sds.achievements.mapper.AchievementsMapper">
+
+    <resultMap type="Achievements" id="AchievementsResult">
+        <result property="id"    column="id"    />
+        <result property="aId"    column="aId"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="icon"    column="icon"    />
+        <result property="order"    column="order"    />
+    </resultMap>
+
+    <sql id="selectAchievementsVo">
+        select id, aId, name, description, icon, `order` from achievements
+    </sql>
+
+    <select id="selectAchievementsList" parameterType="Achievements" resultMap="AchievementsResult">
+        <include refid="selectAchievementsVo"/>
+        <where>
+            <if test="aId != null  and aId != ''"> and aId = #{aId}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="icon != null  and icon != ''"> and icon = #{icon}</if>
+            <if test="order != null "> and `order` = #{order}</if>
+        </where>
+    </select>
+
+    <select id="selectAchievementsById" parameterType="String" resultMap="AchievementsResult">
+        <include refid="selectAchievementsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertAchievements" parameterType="Achievements">
+        insert into achievements
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="aId != null and aId != ''">aId,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="description != null and description != ''">description,</if>
+            <if test="icon != null and icon != ''">icon,</if>
+            <if test="order != null">`order`,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="aId != null and aId != ''">#{aId},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="description != null and description != ''">#{description},</if>
+            <if test="icon != null and icon != ''">#{icon},</if>
+            <if test="order != null">#{order},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAchievements" parameterType="Achievements">
+        update achievements
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="aId != null and aId != ''">aId = #{aId},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null and description != ''">description = #{description},</if>
+            <if test="icon != null and icon != ''">icon = #{icon},</if>
+            <if test="order != null">`order` = #{order},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAchievementsById" parameterType="String">
+        delete from achievements where id = #{id}
+    </delete>
+
+    <delete id="deleteAchievementsByIds" parameterType="String">
+        delete from achievements where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
