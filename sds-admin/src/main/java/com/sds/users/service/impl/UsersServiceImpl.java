@@ -58,7 +58,7 @@ public class UsersServiceImpl implements IUsersService
         int count = usersMapper.selectUsersByopenId(openId);
         if(!(count > 0)){
             UUID uuid = UUID.randomUUID();
-            users.setId(uuid.toString());
+            users.setId(uuid.toString().trim().replaceAll("-",""));
             return usersMapper.insertUsers(users);
         }
         return 1;
