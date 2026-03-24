@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sds.exercise.mapper.ExerciseRecordsMapper">
+    
+    <resultMap type="ExerciseRecords" id="ExerciseRecordsResult">
+        <result property="id"    column="id"    />
+        <result property="openId"    column="openId"    />
+        <result property="sportType"    column="sport_type"    />
+        <result property="duration"    column="duration"    />
+        <result property="calories"    column="calories"    />
+        <result property="metValue"    column="met_value"    />
+        <result property="weight"    column="weight"    />
+        <result property="date"    column="date"    />
+        <result property="createdTime"    column="created_time"    />
+        <result property="feeling"    column="feeling"    />
+    </resultMap>
+
+    <sql id="selectExerciseRecordsVo">
+        select id, openId, sport_type, duration, calories, met_value, weight, date, created_time, feeling from exercise_records
+    </sql>
+
+    <select id="selectExerciseRecordsList" parameterType="ExerciseRecords" resultMap="ExerciseRecordsResult">
+        <include refid="selectExerciseRecordsVo"/>
+        <where>  
+            <if test="openId != null  and openId != ''"> and openId = #{openId}</if>
+            <if test="sportType != null  and sportType != ''"> and sport_type like concat('%', #{sportType}, '%')</if>
+            <if test="duration != null  and duration != ''"> and duration = #{duration}</if>
+            <if test="calories != null  and calories != ''"> and calories = #{calories}</if>
+            <if test="metValue != null "> and met_value = #{metValue}</if>
+            <if test="weight != null "> and weight = #{weight}</if>
+            <if test="date != null "> and date = #{date}</if>
+        </where>
+    </select>
+    
+    <select id="selectExerciseRecordsById" parameterType="String" resultMap="ExerciseRecordsResult">
+        <include refid="selectExerciseRecordsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertExerciseRecords" parameterType="ExerciseRecords">
+        insert into exercise_records
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="openId != null and openId != ''">openId,</if>
+            <if test="sportType != null and sportType != ''">sport_type,</if>
+            <if test="duration != null and duration != ''">duration,</if>
+            <if test="calories != null and calories != ''">calories,</if>
+            <if test="metValue != null">met_value,</if>
+            <if test="weight != null">weight,</if>
+            <if test="date != null">date,</if>
+            <if test="createdTime != null">created_time,</if>
+            <if test="feeling != null">feeling,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="openId != null and openId != ''">#{openId},</if>
+            <if test="sportType != null and sportType != ''">#{sportType},</if>
+            <if test="duration != null and duration != ''">#{duration},</if>
+            <if test="calories != null and calories != ''">#{calories},</if>
+            <if test="metValue != null">#{metValue},</if>
+            <if test="weight != null">#{weight},</if>
+            <if test="date != null">#{date},</if>
+            <if test="createdTime != null">#{createdTime},</if>
+            <if test="feeling != null">#{feeling},</if>
+         </trim>
+    </insert>
+
+    <update id="updateExerciseRecords" parameterType="ExerciseRecords">
+        update exercise_records
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="openId != null and openId != ''">openId = #{openId},</if>
+            <if test="sportType != null and sportType != ''">sport_type = #{sportType},</if>
+            <if test="duration != null and duration != ''">duration = #{duration},</if>
+            <if test="calories != null and calories != ''">calories = #{calories},</if>
+            <if test="metValue != null">met_value = #{metValue},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="date != null">date = #{date},</if>
+            <if test="createdTime != null">created_time = #{createdTime},</if>
+            <if test="feeling != null">feeling = #{feeling},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteExerciseRecordsById" parameterType="String">
+        delete from exercise_records where id = #{id}
+    </delete>
+
+    <delete id="deleteExerciseRecordsByIds" parameterType="String">
+        delete from exercise_records where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
