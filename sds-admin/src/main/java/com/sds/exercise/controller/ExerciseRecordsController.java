@@ -76,19 +76,19 @@ public class ExerciseRecordsController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('exercise:exercise:add')")
     @Log(title = "运动记录", businessType = BusinessType.INSERT)
-    @PostMapping("/addExercise")
-    public AjaxResult addExercise(@RequestBody ExerciseRecords exerciseRecords)
+    @PostMapping
+    public AjaxResult add(@RequestBody ExerciseRecords exerciseRecords)
     {
         return toAjax(exerciseRecordsService.insertExerciseRecords(exerciseRecords));
     }
 
     /**
-     * 新增运动记录
+     * 新增运动记录wx
      */
     @Anonymous
     @Log(title = "运动记录", businessType = BusinessType.INSERT)
-    @PostMapping
-    public AjaxResult add(@RequestBody ExerciseRecords exerciseRecords)
+    @PostMapping("/addExercise")
+    public AjaxResult addExercise(@RequestBody ExerciseRecords exerciseRecords)
     {
         return toAjax(exerciseRecordsService.insertExerciseRecords(exerciseRecords));
     }
