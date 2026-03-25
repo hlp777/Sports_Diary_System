@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sds.userach.mapper.UserAchievementsMapper">
+    
+    <resultMap type="UserAchievements" id="UserAchievementsResult">
+        <result property="id"    column="id"    />
+        <result property="openId"    column="openId"    />
+        <result property="aId"    column="a_id"    />
+        <result property="achievedDate"    column="achievedDate"    />
+        <result property="description"    column="description"    />
+        <result property="icon"    column="icon"    />
+        <result property="name"    column="name"    />
+    </resultMap>
+
+    <sql id="selectUserAchievementsVo">
+        select id, openId, a_id, achievedDate, description, icon, name from user_achievements
+    </sql>
+
+    <select id="selectUserAchievementsList" parameterType="UserAchievements" resultMap="UserAchievementsResult">
+        <include refid="selectUserAchievementsVo"/>
+        <where>  
+            <if test="openId != null  and openId != ''"> and openId = #{openId}</if>
+            <if test="aId != null  and aId != ''"> and a_id = #{aId}</if>
+            <if test="achievedDate != null "> and achievedDate = #{achievedDate}</if>
+            <if test="icon != null  and icon != ''"> and icon = #{icon}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectUserAchievementsById" parameterType="String" resultMap="UserAchievementsResult">
+        <include refid="selectUserAchievementsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertUserAchievements" parameterType="UserAchievements">
+        insert into user_achievements
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="openId != null and openId != ''">openId,</if>
+            <if test="aId != null and aId != ''">a_id,</if>
+            <if test="achievedDate != null">achievedDate,</if>
+            <if test="description != null">description,</if>
+            <if test="icon != null">icon,</if>
+            <if test="name != null and name != ''">name,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="openId != null and openId != ''">#{openId},</if>
+            <if test="aId != null and aId != ''">#{aId},</if>
+            <if test="achievedDate != null">#{achievedDate},</if>
+            <if test="description != null">#{description},</if>
+            <if test="icon != null">#{icon},</if>
+            <if test="name != null and name != ''">#{name},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUserAchievements" parameterType="UserAchievements">
+        update user_achievements
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="openId != null and openId != ''">openId = #{openId},</if>
+            <if test="aId != null and aId != ''">a_id = #{aId},</if>
+            <if test="achievedDate != null">achievedDate = #{achievedDate},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="icon != null">icon = #{icon},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteUserAchievementsById" parameterType="String">
+        delete from user_achievements where id = #{id}
+    </delete>
+
+    <delete id="deleteUserAchievementsByIds" parameterType="String">
+        delete from user_achievements where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
