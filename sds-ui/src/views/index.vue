@@ -3,6 +3,8 @@
     <el-row :gutter="20">
       <el-col :sm="24" :lg="12" style="padding-left: 20px">
         <h2>欢迎使用运动日记后台管理系统</h2>
+        <hr/>
+        <h3>对个人运动日志小程序数据进行本地管理</h3>
       </el-col>
     </el-row>
   </div>
