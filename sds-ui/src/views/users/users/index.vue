@@ -111,7 +111,12 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="openID" align="center" prop="openId" />
       <el-table-column label="用户昵称" align="center" prop="nickName" />
-      <el-table-column label="头像" align="center" prop="avatarUrl" />
+      <el-table-column label="头像" align="center" width="120">
+        <template #default="scope">
+          <img :src="scope.row.avatarUrl" alt="头像" style="width: 40px; height: 40px;" v-if="scope.row.avatarUrl" />
+          <span v-else>无头像</span>
+        </template>
+      </el-table-column>
       <el-table-column label="城市" align="center" prop="city" />
       <el-table-column label="国家" align="center" prop="country" />
       <el-table-column label="省份" align="center" prop="province" />
@@ -156,7 +161,7 @@
           <el-input v-model="form.nickName" placeholder="请输入用户昵称" />
         </el-form-item>
         <el-form-item label="头像" prop="avatarUrl">
-          <el-input v-model="form.avatarUrl" placeholder="请输入头像" />
+          <el-input v-model="form.avatarUrl" placeholder="请输入头像URL" />
         </el-form-item>
         <el-form-item label="城市" prop="city">
           <el-input v-model="form.city" placeholder="请输入城市" />
