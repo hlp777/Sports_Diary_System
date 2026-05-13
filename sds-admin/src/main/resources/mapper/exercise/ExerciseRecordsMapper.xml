@@ -3,7 +3,7 @@
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.sds.exercise.mapper.ExerciseRecordsMapper">
-    
+
     <resultMap type="ExerciseRecords" id="ExerciseRecordsResult">
         <result property="id"    column="id"    />
         <result property="openId"    column="openId"    />
@@ -23,7 +23,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="selectExerciseRecordsList" parameterType="ExerciseRecords" resultMap="ExerciseRecordsResult">
         <include refid="selectExerciseRecordsVo"/>
-        <where>  
+        <where>
             <if test="openId != null  and openId != ''"> and openId = #{openId}</if>
             <if test="sportType != null  and sportType != ''"> and sport_type like concat('%', #{sportType}, '%')</if>
             <if test="duration != null  and duration != ''"> and duration = #{duration}</if>
@@ -32,8 +32,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="weight != null "> and weight = #{weight}</if>
             <if test="date != null "> and date = #{date}</if>
         </where>
+        order by `date` desc
     </select>
-    
+
     <select id="selectExerciseRecordsById" parameterType="String" resultMap="ExerciseRecordsResult">
         <include refid="selectExerciseRecordsVo"/>
         where id = #{id}
@@ -88,7 +89,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteExerciseRecordsByIds" parameterType="String">
-        delete from exercise_records where id in 
+        delete from exercise_records where id in
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>
