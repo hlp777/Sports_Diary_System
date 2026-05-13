@@ -92,7 +92,7 @@
     <el-table v-loading="loading" :data="userachList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="OpenID" align="center" prop="openId" />
-      <el-table-column label="成就id" align="center" prop="aId" />
+      <el-table-column label="成就编号" align="center" prop="aId" />
       <el-table-column label="达成日期" align="center" prop="achievedDate" width="180">
         <template #default="scope">
           <span>{{ parseTime(scope.row.achievedDate, '{y}-{m}-{d}') }}</span>

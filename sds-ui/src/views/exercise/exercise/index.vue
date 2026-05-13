@@ -107,7 +107,7 @@
 
     <el-table v-loading="loading" :data="exerciseList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="openId" align="center" prop="openId" />
+      <el-table-column label="openID" align="center" prop="openId" />
       <el-table-column label="运动类型" align="center" prop="sportType" />
       <el-table-column label="运动时长（分钟）" align="center" prop="duration" />
       <el-table-column label="消耗热量（卡路里）" align="center" prop="calories" />
