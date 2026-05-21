@@ -9,10 +9,10 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="成就id" prop="aId">
+      <el-form-item label="成就编号" prop="aId">
         <el-input
           v-model="queryParams.aId"
-          placeholder="请输入成就id"
+          placeholder="请输入成就编号"
           clearable
           @keyup.enter="handleQuery"
         />
@@ -25,7 +25,7 @@
           placeholder="请选择达成日期">
         </el-date-picker>
       </el-form-item>
-      <el-form-item label="图标文件名" prop="icon">
+      <el-form-item label="图标名" prop="icon">
         <el-input
           v-model="queryParams.icon"
           placeholder="请输入图标文件名"
@@ -99,7 +99,7 @@
         </template>
       </el-table-column>
       <el-table-column label="成就描述" align="center" prop="description" />
-      <el-table-column label="图标文件名" align="center" prop="icon" />
+      <el-table-column label="图标名" align="center" prop="icon" />
       <el-table-column label="成就名称" align="center" prop="name" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
@@ -137,7 +137,7 @@
         <el-form-item label="成就描述" prop="description">
           <el-input v-model="form.description" type="textarea" placeholder="请输入内容" />
         </el-form-item>
-        <el-form-item label="图标文件名" prop="icon">
+        <el-form-item label="图标名" prop="icon">
           <el-input v-model="form.icon" placeholder="请输入图标文件名" />
         </el-form-item>
         <el-form-item label="成就名称" prop="name">
